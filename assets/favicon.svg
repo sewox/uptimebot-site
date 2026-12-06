@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" fill="none" role="img" aria-label="UptimeBot">
+  <rect width="36" height="36" rx="10.0" ry="10.0" fill="#0F2F2A"/>
+  <rect x="1.0" y="1.0" width="34.0" height="34.0" rx="9.0" ry="9.0" fill="none" stroke="#10B981" stroke-width="1.15" stroke-opacity="0.45"/>
+  <g transform="translate(6.3 6.3) scale(0.975000)" fill="none" stroke="#34D399" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.48 12H2"/></g>
+</svg>
