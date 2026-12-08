@@ -8,7 +8,7 @@
 window.I18N = {
   tr: {
     'meta.title': 'UptimeBot — Self-hosted uptime ve servis izleme',
-    'meta.description': 'UptimeBot; kendi sunucunda çalışan bir uptime ve servis izleme uygulaması. HTTP/HTTPS, anahtar kelime, TCP port, SSL süresi ve heartbeat monitörleri, durum sayfaları ve bildirim kanalları. Kaynak kodu GitHub’da.',
+    'meta.description': 'UptimeBot; kendi sunucunda çalışan bir uptime ve servis izleme uygulaması. HTTP/HTTPS, anahtar kelime, TCP port, SSL süresi ve heartbeat monitörleri, durum sayfaları, bildirim kanalları ve otomatik güncelleme. Kaynak kodu GitHub’da.',
     'meta.ogTitle': 'UptimeBot — Self-hosted uptime ve servis izleme',
     'meta.ogDescription': 'Kendi sunucunda çalışır, verilerin sende kalır.',
     'meta.ogImageAlt': 'UptimeBot logosu ve “Kendi sunucunda çalışır, verilerin sende kalır.” sloganı',
@@ -38,6 +38,8 @@ window.I18N = {
     'hero.badge1': 'PHP 8.3+ · Laravel 13',
     'hero.badge2': 'SQLite / PostgreSQL',
     'hero.badge3': 'Docker Compose',
+    'hero.badge4': 'Otomatik güncelleme',
+    'hero.latestReleaseLabel': 'Son sürüm',
     'hero.imgAlt': 'UptimeBot monitör ayrıntı sayfası: yanıt süresi grafiği, 90 günlük uptime çubuğu, kesinti geçmişi ve bildirim kanalları',
     'hero.imgNote': 'Örnek verilerle alınmış ekran görüntüsü.',
 
@@ -73,12 +75,15 @@ window.I18N = {
     'f.projects.desc': 'Monitörleri projeler altında gruplarsın.',
     'f.api.title': 'Salt okunur REST API',
     'f.api.desc': '<code>/api/v1</code> altında kişisel API token’ı ile monitörleri ve kesintileri okuyabilirsin. API ile monitör oluşturma yoktur.',
+    'f.updates.title': 'Otomatik güncelleme',
+    'f.updates.desc': 'Yeni sürümler GitHub Releases üzerinden kontrol edilir. Haftalık otomatik kontrol (Pazar 23:00) veya Ayarlar’dan manuel “Şimdi Güncelle” ile uygulama kendini günceller; hata olursa otomatik geri döner.',
 
     'features.limitsTitle': 'Bilmen gerekenler',
     'limits.1': 'Tek kurulumdur; çok kiracılı bir SaaS değildir. Oturum açan tüm kullanıcılar aynı monitör ve proje kümesini görür.',
     'limits.2': 'Kontroller uygulamanın çalıştığı sunucudan yapılır; harici ajan veya çok konumlu kontrol yoktur.',
     'limits.3': 'ICMP ping monitörü yoktur. “Ping” kelimesi yalnızca heartbeat adresi için geçer.',
     'limits.4': 'Açık kayıt sayfası yoktur; kullanıcılar ekip sayfasından veya <code>user:create</code> Artisan komutuyla eklenir.',
+    'limits.5': 'Uygulama içi güncelleme migration’ları ve sürüm damgasını çalıştırır; yeni kodun sunucuya alınması için Docker image’ının yeniden derlenmesi gerekir.',
 
     'screens.title': 'Ekran görüntüleri',
     'screens.lead': 'Görüntüler, örnek veriyle (example.com hedefleriyle) çalıştırılan bir kurulumdan alındı. Arayüz Türkçedir.',
@@ -133,6 +138,7 @@ window.I18N = {
     'install.note1': '<strong>.env ayarları:</strong> <code>.env.example</code> içindeki <code>APP_KEY</code> boştur. Bu değer ile <code>APP_URL</code> ve e-posta gibi ayarları kendi ortamına göre düzenlemen gerekir.',
     'install.note2': '<strong>İlk kullanıcı:</strong> Açık kayıt sayfası yoktur; ilk kullanıcıyı eklemek için <code>user:create</code> Artisan komutu kullanılır.',
     'install.note3': 'Bu adımlar depodaki dosyalardan derlendi. Ayrıntılar, ortam değişkenleri ve güncel kurulum bilgisi için GitHub deposuna bak.',
+    'install.note4': '<strong>Güncelleme:</strong> Ayarlar sayfasından yeni sürümü kontrol edip güncelleyebilirsin. Sunucuda yeni kod için <code>git pull</code> ve <code>docker compose up -d --build</code> çalıştırılır; veriler Docker volume’unda korunur.',
     'install.copy': 'Kopyala',
     'install.copied': 'Kopyalandı',
     'install.cta': 'Ayrıntılar için GitHub',
@@ -141,6 +147,7 @@ window.I18N = {
     'footer.repo': 'GitHub deposu',
     'footer.author': 'GitHub: sewox',
     'footer.linkedin': 'LinkedIn: Sercan Kara',
+    'footer.release': 'Sürüm notları (son sürüm)',
     'footer.note': 'Bu sayfadaki ekran görüntüleri örnek verilerle alınmıştır.'
   }
 };
