@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta.title">UptimeBot — Self-hosted uptime ve servis izleme</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="UptimeBot; kendi sunucunda çalışan bir uptime ve servis izleme uygulaması. HTTP/HTTPS, anahtar kelime, TCP port, SSL süresi ve heartbeat monitörleri, durum sayfaları ve bildirim kanalları. Kaynak kodu GitHub’da.">
+<meta name="description" data-i18n-attr="content:meta.description" content="UptimeBot; kendi sunucunda çalışan bir uptime ve servis izleme uygulaması. HTTP/HTTPS, anahtar kelime, TCP port, SSL süresi ve heartbeat monitörleri, durum sayfaları, bildirim kanalları ve otomatik güncelleme. Kaynak kodu GitHub’da.">
 <link rel="canonical" href="https://uptimebot.syntropycorp.tech/">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light dark">
@@ -78,9 +78,11 @@
         <a class="btn btn-ghost" href="#kurulum" data-i18n="hero.ctaInstall">Docker ile kurulum</a>
       </div>
       <ul class="badges">
+        <li class="badge-release"><a id="latest-release" href="https://github.com/sewox/uptimebot/releases/latest" rel="noopener" title="GitHub’daki son sürüm"><span class="release-dot" aria-hidden="true"></span><span data-i18n="hero.latestReleaseLabel">Son sürüm</span><span id="latest-release-version">v1.0.1</span></a></li>
         <li data-i18n="hero.badge1">PHP 8.3+ · Laravel 13</li>
         <li data-i18n="hero.badge2">SQLite / PostgreSQL</li>
         <li data-i18n="hero.badge3">Docker Compose</li>
+        <li data-i18n="hero.badge4">Otomatik güncelleme</li>
       </ul>
     </div>
     <figure class="hero-shot">
@@ -114,6 +116,7 @@
       <article class="feat"><h4 data-i18n="f.subscribe.title">Çift onaylı e-posta aboneliği</h4><p data-i18n="f.subscribe.desc">Durum sayfası aboneleri onay bağlantısıyla kayıt olur, vazgeçme bağlantısı da vardır. Kesinti ve bakım e-postaları abonelere gider.</p></article>
       <article class="feat"><h4 data-i18n="f.projects.title">Projeler</h4><p data-i18n="f.projects.desc">Monitörleri projeler altında gruplarsın.</p></article>
       <article class="feat"><h4 data-i18n="f.api.title">Salt okunur REST API</h4><p data-i18n="f.api.desc"><code>/api/v1</code> altında kişisel API token’ı ile monitörleri ve kesintileri okuyabilirsin. API ile monitör oluşturma yoktur.</p></article>
+      <article class="feat"><h4 data-i18n="f.updates.title">Otomatik güncelleme</h4><p data-i18n="f.updates.desc">Yeni sürümler GitHub Releases üzerinden kontrol edilir. Haftalık otomatik kontrol (Pazar 23:00) veya Ayarlar’dan manuel “Şimdi Güncelle” ile uygulama kendini günceller; hata olursa otomatik geri döner.</p></article>
     </div>
 
     <aside class="limits">
@@ -123,6 +126,7 @@
         <li data-i18n="limits.2">Kontroller uygulamanın çalıştığı sunucudan yapılır; harici ajan veya çok konumlu kontrol yoktur.</li>
         <li data-i18n="limits.3">ICMP ping monitörü yoktur. “Ping” kelimesi yalnızca heartbeat adresi için geçer.</li>
         <li data-i18n="limits.4">Açık kayıt sayfası yoktur; kullanıcılar ekip sayfasından veya <code>user:create</code> Artisan komutuyla eklenir.</li>
+        <li data-i18n="limits.5">Uygulama içi güncelleme migration’ları ve sürüm damgasını çalıştırır; yeni kodun sunucuya alınması için Docker image’ının yeniden derlenmesi gerekir.</li>
       </ul>
     </aside>
   </div>
@@ -216,6 +220,7 @@ cd uptimebot</code></pre><button class="copy" type="button" data-i18n="install.c
       <li data-i18n="install.note1"><strong>.env ayarları:</strong> <code>.env.example</code> içindeki <code>APP_KEY</code> boştur. Bu değer ile <code>APP_URL</code> ve e-posta gibi ayarları kendi ortamına göre düzenlemen gerekir.</li>
       <li data-i18n="install.note2"><strong>İlk kullanıcı:</strong> Açık kayıt sayfası yoktur; ilk kullanıcıyı eklemek için <code>user:create</code> Artisan komutu kullanılır.</li>
       <li data-i18n="install.note3">Bu adımlar depodaki dosyalardan derlendi. Ayrıntılar, ortam değişkenleri ve güncel kurulum bilgisi için GitHub deposuna bak.</li>
+      <li data-i18n="install.note4"><strong>Güncelleme:</strong> Ayarlar sayfasından yeni sürümü kontrol edip güncelleyebilirsin. Sunucuda yeni kod için <code>git pull</code> ve <code>docker compose up -d --build</code> çalıştırılır; veriler Docker volume’unda korunur.</li>
     </ul>
     <p><a class="btn btn-primary" href="https://github.com/sewox/uptimebot" rel="noopener" data-i18n="install.cta">Ayrıntılar için GitHub</a></p>
   </div>
@@ -235,6 +240,7 @@ cd uptimebot</code></pre><button class="copy" type="button" data-i18n="install.c
       <li><a href="https://github.com/sewox/uptimebot" rel="noopener" data-i18n="footer.repo">GitHub deposu</a></li>
       <li><a href="https://github.com/sewox" rel="noopener" data-i18n="footer.author">GitHub: sewox</a></li>
       <li><a href="https://linkedin.com/in/sercankara" rel="noopener" data-i18n="footer.linkedin">LinkedIn: Sercan Kara</a></li>
+      <li><a href="https://github.com/sewox/uptimebot/releases/latest" rel="noopener" data-i18n="footer.release">Sürüm notları (son sürüm)</a></li>
     </ul>
   </div>
 </footer>

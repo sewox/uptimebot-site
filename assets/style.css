@@ -103,6 +103,12 @@ h1{font-size:clamp(44px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em;marg
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
 .badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .badges li{font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--border-strong);border-radius:8px;padding:5px 10px;background:var(--surface)}
+.badges .badge-release{padding:0;border-color:var(--accent-border);background:var(--accent-soft)}
+.badge-release a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;color:var(--accent-strong);font-weight:600;text-decoration:none}
+.badge-release a:hover{text-decoration:underline}
+.badge-release .release-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.badge-release[data-source="fallback"]{border-color:var(--border-strong);background:var(--surface)}
+.badge-release[data-source="fallback"] a{color:var(--muted)}
 .hero-shot{margin:0}
 .hero-shot img,.shot img{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface)}
 .hero-shot figcaption{font-size:13px;color:var(--faint);margin-top:10px;text-align:right}

@@ -68,6 +68,45 @@
     select(0);
   }
 
+  /* ---- son sürüm rozeti (GitHub Releases) ---- */
+  var releaseLink = document.getElementById('latest-release');
+  if (releaseLink) {
+    var releaseVersion = document.getElementById('latest-release-version');
+    var releaseCacheKey = 'uptimebot:latest-release';
+    var releaseTtl = 60 * 60 * 1000; /* 1 saat: GitHub API anonim limiti 60/saat */
+    var renderRelease = function (tag, url) {
+      if (!tag) return;
+      if (releaseVersion) releaseVersion.textContent = tag;
+      if (url) releaseLink.href = url;
+      releaseLink.title = 'GitHub Releases · ' + tag;
+    };
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(releaseCacheKey) || 'null'); } catch (e) {}
+    if (cached && cached.tag) {
+      renderRelease(cached.tag, cached.url);
+      releaseLink.setAttribute('data-source', 'cache');
+    }
+    var cachedFresh = cached && cached.ts && (Date.now() - cached.ts < releaseTtl);
+    if (!cachedFresh && window.fetch) {
+      fetch('https://api.github.com/repos/sewox/uptimebot/releases/latest')
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (!data || !data.tag_name) return;
+          renderRelease(data.tag_name, data.html_url);
+          releaseLink.setAttribute('data-source', 'live');
+          try {
+            localStorage.setItem(releaseCacheKey, JSON.stringify({ tag: data.tag_name, url: data.html_url, ts: Date.now() }));
+          } catch (e) {}
+        })
+        .catch(function () {
+          if (!cached || !cached.tag) releaseLink.setAttribute('data-source', 'fallback');
+        });
+    }
+  }
+
   /* ---- kopyala ---- */
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
