@@ -75,6 +75,7 @@ window.I18N = {
     'f.projects.desc': 'Monitörleri projeler altında gruplarsın.',
     'f.api.title': 'Salt okunur REST API',
     'f.api.desc': '<code>/api/v1</code> altında kişisel API token’ı ile monitörleri ve kesintileri okuyabilirsin. API ile monitör oluşturma yoktur.',
+    'f.updates.tag': 'Yeni',
     'f.updates.title': 'Otomatik güncelleme',
     'f.updates.desc': 'Yeni sürümler GitHub Releases üzerinden kontrol edilir. Haftalık otomatik kontrol (Pazar 23:00) veya Ayarlar’dan manuel “Şimdi Güncelle” ile uygulama kendini günceller; hata olursa otomatik geri döner.',
 
